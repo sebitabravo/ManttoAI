@@ -222,5 +222,9 @@ Si sos evaluador académico o buscás los artefactos formales de gestión del pr
 
 👉 **[Ver Documentación PMBOK / Evaluación Académica](docs/gestion-proyecto/INDEX.md)**
 
+## 📄 Licencia
+
+Código bajo licencia [MIT](LICENSE), de Sebastián Bravo, Luis Loyola y Ángel Rubilar. Las skills de `.agents/` conservan sus propias licencias.
+
 ---
 *Mantenido por el equipo ManttoAI. Código abierto para la comunidad.*

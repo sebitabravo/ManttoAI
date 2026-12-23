@@ -1,8 +1,10 @@
 import { expect, test } from "../fixtures";
 
 test("sin token no se puede acceder al dashboard", async ({ page }) => {
+  let checks = 0;
   // Simular que no hay sesión activa - el backend devuelve 401
   await page.route(/\/api(?:\/v1)?\/auth\/me$/, async (route) => {
+    checks++;
     await route.fulfill({
       status: 401,
       contentType: "application/json",
@@ -13,8 +15,8 @@ test("sin token no se puede acceder al dashboard", async ({ page }) => {
   await page.goto("/dashboard");
 
   await expect(page).toHaveURL(/\/login$/);
-  // El h1 del login ahora muestra "ManttoAI" (branding actualizado en issue #53)
   await expect(page.getByRole("heading", { name: "ManttoAI" })).toBeVisible();
+  expect(checks).toBe(1);
 });
 
 test("el usuario puede iniciar sesión y entrar al dashboard", async ({ page }) => {
@@ -103,7 +105,6 @@ test("el usuario puede iniciar sesión y entrar al dashboard", async ({ page }) 
 
   // Navegar a login
   await page.goto("/login");
-  // El h1 del login ahora muestra "ManttoAI" (branding actualizado en issue #53)
   await expect(page.getByRole("heading", { name: "ManttoAI" })).toBeVisible();
 
   // Llenar formulario y enviar

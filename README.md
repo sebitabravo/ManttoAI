@@ -1,28 +1,23 @@
-# 🚀 ManttoAI — Plataforma de Monitoreo IoT por Rubro
+# ManttoAI
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue.svg?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688.svg?logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-18-61DAFB.svg?logo=react&logoColor=black)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg?logo=docker&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/ML-Scikit_Learn-F7931E.svg)
+![Una técnica revisa el sensor de un motor industrial.](frontend/public/portada.webp)
 
-**ManttoAI** es un prototipo académico open-source de monitoreo IoT por rubro
-(industrial, agrícola, comercial). Captura telemetría desde ESP32 vía MQTT,
-evalúa umbrales operacionales y ejecuta un Random Forest para estimar riesgo de
-falla. No es un sistema industrial certificado ni reemplaza un SCADA.
+[Explorar el panel](https://manttoai.vercel.app/) · [Configuración local](#inicio-rápido-desarrollo-local)
 
----
+ManttoAI reúne las lecturas de temperatura, humedad y vibración de equipos industriales,
+agrícolas y comerciales. El panel muestra alertas por umbral y una estimación de riesgo
+de falla con Random Forest. Es un prototipo académico evaluado con datos sintéticos.
 
-## ✨ Características Principales
+Para recorrer el panel sin modificar datos, selecciona **Usar cuenta demo** y después
+**Continuar**. El primer acceso puede tardar hasta un minuto mientras se inicia el servidor.
 
-- **📡 Telemetría IoT en Tiempo Real:** Integración nativa con MQTT (Mosquitto) para capturar temperatura, humedad y vibración.
-- **🧠 Predicciones con Machine Learning:** Random Forest integrado, con 94.13% de accuracy y 93.04% de F1 en el dataset sintético de validación del MVP.
-- **🚨 Alertas Inteligentes:** Evaluación automática de umbrales operacionales con notificaciones por email.
-- **📊 Dashboard Interactivo:** SPA en React con auto-refresh, tendencias históricas y gestión de equipos.
-- **🛠️ Simulador IoT Integrado:** ¿No tenés hardware? El backend puede generar telemetría y persistirla directamente cuando MQTT no está disponible.
-- **🤖 Asistente de Mantenimiento:** Chat híbrido (reglas + IA con Ollama) para consultas técnicas del operador.
+## Funciones principales
 
-## 🏗️ Stack Tecnológico
+- Un ESP32 envía telemetría por MQTT. El simulador permite probar el flujo sin hardware.
+- La API guarda las lecturas, evalúa umbrales y envía avisos por correo.
+- El panel de React muestra el historial de cada equipo y permite consultar al asistente de mantenimiento.
+
+## Tecnologías
 
 - **Backend:** FastAPI, SQLAlchemy, Pydantic, MySQL 8
 - **Frontend:** React 18, Vite, Tailwind CSS
@@ -33,7 +28,7 @@ falla. No es un sistema industrial certificado ni reemplaza un SCADA.
 
 ---
 
-## 🚀 Inicio Rápido (Desarrollo Local)
+## Inicio rápido (desarrollo local)
 
 Podés ejecutar toda la plataforma localmente usando Docker Compose. La primera
 ejecución necesita descargar imágenes y dependencias.

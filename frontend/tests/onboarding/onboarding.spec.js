@@ -2,6 +2,12 @@ import { expect, test } from "../fixtures";
 
 test.describe("Onboarding Wizard", () => {
   test.beforeEach(async ({ page }) => {
+    // El último paso abre el panel, incluso en el flujo que omite la configuración.
+    await page.route("**/api/v1/dashboard/resumen", (route) =>
+      route.fulfill({ json: { total_equipos: 0, alertas_activas: 0, equipos_en_riesgo: 0, equipos: [] } })
+    );
+    await page.route("**/api/v1/lecturas?*", (route) => route.fulfill({ json: [] }));
+
     // Configurar cookie de sesión
     await page.context().addCookies([
       {
@@ -191,6 +197,7 @@ test.describe("Onboarding Wizard", () => {
 
       // Verificar redirección al dashboard
       await expect(page).toHaveURL("/dashboard");
+      await expect(page.getByRole("heading", { name: /Centro de control/i })).toBeVisible();
     }
   );
 
@@ -230,11 +237,9 @@ test.describe("Onboarding Wizard", () => {
       // Saltar el wizard
       await page.getByRole("button", { name: "Saltar y configurar después" }).click();
 
-      // Esperar a que redireccione
-      await page.waitForTimeout(1000);
-
       // Verificar redirección al dashboard
       await expect(page).toHaveURL("/dashboard");
+      await expect(page.getByRole("heading", { name: /Centro de control/i })).toBeVisible();
     }
   );
 

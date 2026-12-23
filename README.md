@@ -1,7 +1,5 @@
 # ManttoAI
 
-![Una técnica revisa el sensor de un motor industrial.](frontend/public/portada.webp)
-
 [Explorar el panel](https://manttoai.vercel.app/) · [Configuración local](#inicio-rápido-desarrollo-local)
 
 ManttoAI reúne las lecturas de temperatura, humedad y vibración de equipos industriales,

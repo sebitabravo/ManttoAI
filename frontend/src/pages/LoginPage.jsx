@@ -18,7 +18,7 @@ function getConfiguredDemoCredentials() {
 
 /**
  * Página de login — Estilo Apple.
- * 
+ *
  * Características:
  * - Centrado elegante en pantalla
  * - Card limpia sin bordes pesados
@@ -74,8 +74,8 @@ export default function LoginPage() {
       navigate("/dashboard", { replace: true });
     } catch (error) {
       const fallbackMessage = isApiUnavailableError(error)
-        ? "El backend está despertando y puede tardar hasta un minuto. Reintentá en unos segundos."
-        : "No pudimos iniciar sesión. Revisá tus credenciales y el backend.";
+        ? "El backend está despertando y puede tardar hasta un minuto. Vuelve a intentarlo en unos segundos."
+        : "No pudimos iniciar sesión. Revisa tu correo y contraseña.";
       setErrorMessage(
         isApiUnavailableError(error)
           ? fallbackMessage
@@ -87,7 +87,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-neutral-100 p-6">
+    <main className="min-h-screen flex items-center justify-center bg-neutral-100 px-4 py-6 sm:p-6">
       {/* Card de login */}
       <section className="w-full max-w-md">
         {/* Branding centrado */}
@@ -96,30 +96,30 @@ export default function LoginPage() {
           <h1 className="mt-6 text-display-md font-semibold text-neutral-600 tracking-tight">
             ManttoAI
           </h1>
-          <p className="mt-2 text-base text-neutral-400">
+          <p className="mt-2 text-base text-neutral-600">
             Monitoreo IoT por Rubro
           </p>
         </div>
 
         {/* Card del formulario */}
-        <div className="rounded-2xl bg-white p-8 shadow-apple">
+        <div className="rounded-2xl bg-white p-5 shadow-apple sm:p-8">
           <h2 className="text-xl font-semibold text-neutral-600 tracking-tight">
             Iniciar sesión
           </h2>
-          <p className="mt-2 text-sm text-neutral-400">
-            Ingresá tus credenciales para acceder al dashboard.
+          <p className="mt-2 text-sm text-neutral-600">
+            Ingresa tu correo y contraseña para abrir el panel.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5">
-            <Input 
-              label="Email" 
-              name="email" 
-              type="email" 
-              value={form.email} 
-              onChange={handleChange} 
+            <Input
+              label="Email"
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange}
               placeholder="tu@email.com"
               autoComplete="email"
-              required 
+              required
             />
             <Input
               label="Contraseña"
@@ -135,7 +135,7 @@ export default function LoginPage() {
             {demoCredentials && (
               <div className="rounded-xl border border-primary-100 bg-primary-50 px-4 py-4">
                 <p className="text-sm font-medium text-primary-900">
-                  ¿Querés ver la demo?
+                  ¿Quieres probar la demo?
                 </p>
                 <p className="mt-1 text-xs text-primary-800">
                   Usa una cuenta de solo lectura configurada por el despliegue.
@@ -151,20 +151,20 @@ export default function LoginPage() {
                 </Button>
               </div>
             )}
-            
+
             {/* Error message */}
             {errorMessage && (
-              <div 
-                className="rounded-lg bg-danger-50 px-4 py-3 text-sm text-danger-600" 
+              <div
+                className="rounded-lg bg-danger-50 px-4 py-3 text-sm text-danger-600"
                 role="alert"
               >
                 {errorMessage}
               </div>
             )}
-            
-            <Button 
-              type="submit" 
-              disabled={isSubmitting} 
+
+            <Button
+              type="submit"
+              disabled={isSubmitting}
               className="w-full mt-2"
               size="lg"
             >
@@ -179,7 +179,7 @@ export default function LoginPage() {
             </Button>
             {isWakingServer && (
               <p className="text-center text-sm text-primary-700" role="status">
-                El backend gratuito se está iniciando. No cierres esta ventana;
+                El backend gratuito se está iniciando. Mantén abierta esta ventana,
                 puede tardar hasta un minuto.
               </p>
             )}
@@ -187,7 +187,7 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <p className="mt-8 text-center text-xs text-neutral-400">
+        <p className="mt-8 text-center text-xs text-neutral-600">
           Plataforma de monitoreo IoT por rubro: industrial, agrícola y comercial
         </p>
       </section>

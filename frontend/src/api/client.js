@@ -82,8 +82,8 @@ client.interceptors.response.use(
       }
     }
 
-    // Handle 401 - redirect to login
-    if (error?.response?.status === 401 && window.location.pathname !== "/login") {
+    // AuthProvider ya resuelve la sesión inicial. Una recarga aquí repetiría /auth/me.
+    if (error?.response?.status === 401 && config?.url !== "/auth/me" && window.location.pathname !== "/login") {
       window.sessionStorage.removeItem("manttoai_user");
       window.location.assign("/login");
     }

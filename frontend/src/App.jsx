@@ -21,7 +21,13 @@ const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 
 function AuthBootstrapFallback() {
-  return <div className="flex min-h-screen items-center justify-center bg-neutral-50 text-sm text-neutral-600">Validando sesión...</div>;
+  return (
+    <div role="status" className="flex min-h-screen flex-col items-center justify-center gap-3 bg-neutral-50 px-6 text-center">
+      <strong className="text-2xl tracking-tight text-neutral-800">ManttoAI</strong>
+      <span className="text-sm text-neutral-600">Validando sesión...</span>
+      <span className="text-sm text-neutral-500">El primer acceso puede tardar hasta un minuto.</span>
+    </div>
+  );
 }
 
 // Fallback para paginas cargadas bajo demanda (code splitting)

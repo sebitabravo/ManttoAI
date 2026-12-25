@@ -6,8 +6,9 @@ import ProtectedRoute from "./components/layout/ProtectedRoute";
 import OnboardingGuard from "./components/onboarding/OnboardingGuard";
 import { AuthProvider } from "./context/AuthContext";
 import useAuth from "./hooks/useAuth";
+import LoginPage from "./pages/LoginPage";
 
-// Code splitting: cada pagina se carga bajo demanda
+// El acceso queda listo al resolver la sesión. El resto se carga bajo demanda.
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 const AlertasPage = lazy(() => import("./pages/AlertasPage"));
 const ChatHistoryPage = lazy(() => import("./pages/ChatHistoryPage"));
@@ -15,7 +16,6 @@ const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const EquipoDetallePage = lazy(() => import("./pages/EquipoDetallePage"));
 const EquiposPage = lazy(() => import("./pages/EquiposPage"));
 const HistorialPage = lazy(() => import("./pages/HistorialPage"));
-const LoginPage = lazy(() => import("./pages/LoginPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const OnboardingPage = lazy(() => import("./pages/OnboardingPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));

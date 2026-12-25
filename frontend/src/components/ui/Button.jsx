@@ -55,10 +55,10 @@ const Button = React.memo(function Button({
     `,
     // Outline: Borde con texto azul
     outline: `
-      bg-transparent text-primary-500 
+      bg-transparent text-primary-600
       border border-primary-500
       hover:bg-primary-50
-      active:bg-primary-100
+      active:bg-primary-100 active:text-primary-700
     `,
     // Ghost: Sin borde, solo texto
     ghost: `

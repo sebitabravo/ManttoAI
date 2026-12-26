@@ -25,7 +25,7 @@ function getConfiguredDemoCredentials() {
  * - Tipografía refinada
  * - Espaciado generoso
  */
-export default function LoginPage() {
+export default function LoginPage({ checkingSession = false }) {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [form, setForm] = useState({ email: "", password: "" });
@@ -55,6 +55,7 @@ export default function LoginPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (checkingSession || isSubmitting) return;
     setErrorMessage("");
     setIsSubmitting(true);
 
@@ -164,11 +165,13 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || checkingSession}
               className="w-full mt-2"
               size="lg"
             >
-              {isSubmitting ? (
+              {checkingSession ? (
+                "Validando sesión..."
+              ) : isSubmitting ? (
                 <span className="flex items-center justify-center gap-2">
                   <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
                   Ingresando...

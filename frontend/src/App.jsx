@@ -38,7 +38,7 @@ function PageFallback() {
 function LoginRoute() {
   const { isAuthenticated, isAuthResolved } = useAuth();
 
-  if (!isAuthResolved) {
+  if (!isAuthResolved && isAuthenticated) {
     return <AuthBootstrapFallback />;
   }
 
@@ -46,7 +46,7 @@ function LoginRoute() {
     return <Navigate to="/dashboard" replace />;
   }
 
-  return <LoginPage />;
+  return <LoginPage checkingSession={!isAuthResolved} />;
 }
 
 function AdminGuard({ children }) {
@@ -79,9 +79,9 @@ export default function App() {
       >
         <Suspense fallback={<PageFallback />}>
           <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="/login" element={<LoginRoute />} />
             <Route
-              path="/"
               element={(
                 <ProtectedRoute fallback={<AuthBootstrapFallback />}>
                   <OnboardingGuard>
@@ -90,7 +90,6 @@ export default function App() {
                 </ProtectedRoute>
               )}
             >
-              <Route index element={<Navigate to="/dashboard" replace />} />
               <Route path="dashboard" element={<DashboardPage />} />
               <Route path="equipos" element={<EquiposPage />} />
               <Route path="equipos/:equipoId" element={<EquipoDetallePage />} />

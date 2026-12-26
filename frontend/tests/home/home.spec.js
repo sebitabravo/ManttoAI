@@ -127,3 +127,32 @@ test("el usuario puede iniciar sesión y entrar al dashboard", async ({ page }) 
   // Verificar que el usuario llegó a una página autenticada exitosa
   // (no stayed en login y puede ver contenido del dashboard o wizard)
 });
+
+test("permite escribir durante la comprobación sin enviar ni abrir el panel", async ({ page }) => {
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  let attempts = 0;
+  await page.route("**/auth/me", async (route) => {
+    await pending;
+    await route.fulfill({ status: 401, json: {} });
+  });
+  await page.route("**/auth/login", async (route) => {
+    attempts++;
+    await route.fulfill({ status: 401, json: {} });
+  });
+  try {
+    await page.goto("/");
+    const email = page.getByRole("textbox", { name: "Email" });
+    await email.fill("visitante@example.com");
+    await page.locator('input[name="password"]').fill("ejemplo");
+    await expect(page.getByRole("button", { name: /Validando sesión/ })).toBeDisabled();
+    await email.press("Enter");
+    await expect(page).toHaveURL(/\/login$/);
+    release();
+    await expect(page.getByRole("button", { name: "Continuar" })).toBeEnabled();
+    await expect(email).toHaveValue("visitante@example.com");
+    expect(attempts).toBe(0);
+  } finally {
+    release();
+  }
+});
